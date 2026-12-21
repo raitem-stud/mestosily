@@ -22,10 +22,19 @@
   }
 
   /* ---------- Один наблюдатель «блок появился на экране» ---------- */
+  // by — за каким элементом следить: у фото со шторкой это рамка вокруг, а не сама картинка
+  // (полностью обрезанная шторкой картинка браузер может считать невидимой — и она не открывалась).
+  const targets = new Map(); // за чем следим → кому включить появление
   const seen = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add("mo-on"); seen.unobserve(e.target); }
+    if (!e.isIntersecting) return;
+    targets.get(e.target).forEach(t => t.classList.add("mo-on"));
+    targets.delete(e.target); seen.unobserve(e.target);
   }), { rootMargin: "0px 0px -12% 0px" });
-  const watch = el => { if (reduce) el.classList.add("mo-on"); else seen.observe(el); };
+  const watch = (el, by = el) => {
+    if (reduce) return el.classList.add("mo-on");
+    if (!targets.has(by)) { targets.set(by, []); seen.observe(by); }
+    targets.get(by).push(el);
+  };
 
   /* ---------- 1. Заголовок первого экрана по словам ---------- */
   const h1 = document.querySelector(".ms-hero h1");
@@ -59,7 +68,7 @@
 
   /* ---------- 2. Фото шторкой ---------- */
   $$(".ms-entry > img, .ms-tile > img, .ms-card2__img, .ms-card2 > img, .ms-gallery img, .ms-photo img, .ms-cta__img, .ms-panel__img, .ms-guide img")
-    .forEach(img => { img.classList.add("mo-curtain"); watch(img); });
+    .forEach(img => { img.classList.add("mo-curtain"); watch(img, img.parentElement); });
 
   /* ---------- 4. Лесенка: задержка по порядку внутри своего ряда ---------- */
   $$(".ms-reveal").forEach(el => {
