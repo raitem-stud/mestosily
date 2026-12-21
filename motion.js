@@ -30,8 +30,9 @@
     targets.get(e.target).forEach(t => t.classList.add("mo-on"));
     targets.delete(e.target); seen.unobserve(e.target);
   }), { rootMargin: "0px 0px -12% 0px" });
-  const watch = (el, by = el) => {
+  const watch = (el, by) => {
     if (reduce) return el.classList.add("mo-on");
+    if (!(by instanceof Element)) by = el; // forEach(watch) передаёт номер, а не рамку
     if (!targets.has(by)) { targets.set(by, []); seen.observe(by); }
     targets.get(by).push(el);
   };
