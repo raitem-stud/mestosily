@@ -1,0 +1,93 @@
+/* ===================================================================
+   АНИМАЦИИ (motion.js включает класс html.mo). Образцы: gmk.ru (плавная
+   прокрутка Lenis, бегущая лента, шапка), inhaus, gazonova.
+   Принцип: спокойно, одно заметное движение на экран. При «уменьшить
+   движение» в системе всё перемещение выключено.
+   =================================================================== */
+:root { --mo-ease: cubic-bezier(.23, 1, .32, 1); --mo-ease-io: cubic-bezier(.77, 0, .175, 1); }
+
+/* ----- Lenis: обязательные стили (из lenis.css) ----- */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+
+/* ----- 1. Заголовок первого экрана: слова выезжают из-под маски ----- */
+.mo-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
+.mo-w > span { display: inline-block; transform: translateY(108%); transition: transform 1s var(--mo-ease); transition-delay: var(--d, 0s); }
+.mo-w--free { overflow: visible; }
+.mo-w--free > span { transform: translateY(30%); opacity: 0; transition: transform 1s var(--mo-ease), opacity .8s ease; transition-delay: var(--d, 0s); }
+.mo-go .mo-w > span { transform: none; opacity: 1; }
+h1.mo-split.ms-in { opacity: 1; transform: none; }
+
+/* ----- 2. Фото раскрываются шторкой снизу вверх и чуть уменьшаются ----- */
+html.mo .mo-curtain { clip-path: inset(100% 0 0 0); scale: 1.12; transition: clip-path 1.2s var(--mo-ease-io), scale 1.6s var(--mo-ease); }
+html.mo .mo-curtain.mo-on { clip-path: inset(0 0 0 0); scale: 1; }
+
+/* ----- 3. Фото при наведении (только мышь) ----- */
+@media (hover: hover) and (pointer: fine) {
+  .ms-entry > img, .ms-tile > img, .ms-card2 img, .ms-gallery img, .ms-cta__img img, .ms-cta__img { transition: transform .9s var(--mo-ease); }
+  .ms-entry:hover > img, .ms-tile:hover > img, .ms-card2:hover img, .ms-gallery a:hover img, .ms-gallery figure:hover img { transform: scale(1.04); }
+}
+
+/* ----- 4. Ряды карточек — лесенкой (задержки ставит motion.js) ----- */
+
+/* ----- 5. Шапка: после первого экрана — светлое стекло, прячется вниз / показывается вверх ----- */
+.ms-gz .ms-header.mo-fix {
+  position: fixed; top: 0; padding: 12px 0;
+  background: rgba(255, 255, 255, .84); border-bottom: 1px solid rgba(31, 31, 31, .06);
+  -webkit-backdrop-filter: var(--k-glass-blur, blur(10px)); backdrop-filter: var(--k-glass-blur, blur(10px));
+  transform: translateY(-105%); transition: transform .45s var(--mo-ease);
+}
+.ms-gz .ms-header.mo-fix.mo-show, .ms-gz .ms-header.mo-fix.is-open { transform: none; }
+.ms-gz .ms-header.mo-fix .ms-nav > a, .ms-gz .ms-header.mo-fix .ms-dd__btn, .ms-gz .ms-header.mo-fix .ms-header__phone { color: var(--k-ink, #1f1f1f); }
+.ms-gz .ms-header.mo-fix .ms-nav > a:hover, .ms-gz .ms-header.mo-fix .ms-dd__btn:hover { color: var(--k-green-700, #557142); }
+.ms-gz .ms-header.mo-fix .ms-header__cta { background: var(--k-grad-brand); border-color: transparent; color: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.ms-gz .ms-header.mo-fix .ms-burger span { background: var(--k-ink, #1f1f1f); }
+
+/* ----- 6. Выделение «рисуется»: заливка слева направо, потом ручки ----- */
+html.mo .ms-hl { background-color: transparent !important; background-image: linear-gradient(var(--hl-c), var(--hl-c)); background-repeat: no-repeat; background-size: 0% 100%; transition: background-size .7s var(--mo-ease-io) .25s; }
+html.mo .ms-hl::before, html.mo .ms-hl::after { opacity: 0; transform: scaleY(.4); transition: opacity .3s ease .8s, transform .5s var(--mo-ease) .8s; }
+html.mo .ms-hl.mo-on { background-size: 100% 100%; }
+html.mo .ms-hl.mo-on::before, html.mo .ms-hl.mo-on::after { opacity: 1; transform: none; }
+
+/* ----- 7. Путь «От запроса до сдвига»: линия прорисовывается, номера загораются ----- */
+html.mo .ms-path__steps::before { transform: scaleX(0); transform-origin: left; transition: transform 1.6s var(--mo-ease-io) .2s; }
+html.mo .ms-path__steps.mo-on::before { transform: none; }
+html.mo .ms-path__steps li:not(:first-child) .ms-path__n { transition: background-color .4s ease, color .4s ease, box-shadow .4s ease; }
+html.mo .ms-path__steps.mo-on li:not(:first-child) .ms-path__n { background: var(--k-green-100); box-shadow: none; color: var(--k-green-800); }
+html.mo .ms-path__steps.mo-on li:nth-child(2) .ms-path__n { transition-delay: .6s; }
+html.mo .ms-path__steps.mo-on li:nth-child(3) .ms-path__n { transition-delay: 1s; }
+html.mo .ms-path__steps.mo-on li:nth-child(4) .ms-path__n { transition-delay: 1.4s; }
+
+/* ----- 8. Квиз: вопрос въезжает сбоку, результат мягко появляется ----- */
+@keyframes mo-slide { from { opacity: 0; transform: translateX(28px); } }
+@keyframes mo-pop { from { opacity: 0; transform: translateY(10px) scale(.96); } }
+.ms-quiz__box .ms-quiz__q:not([hidden]) { animation: mo-slide .45s var(--mo-ease); }
+.ms-quiz__res > * { animation: mo-pop .5s var(--mo-ease) both; }
+.ms-quiz__res > :nth-child(2) { animation-delay: .05s; } .ms-quiz__res > :nth-child(3) { animation-delay: .1s; }
+.ms-quiz__res > :nth-child(4) { animation-delay: .15s; } .ms-quiz__res > :nth-child(n+5) { animation-delay: .2s; }
+
+/* ----- 9. Кнопки «отзываются» на нажатие ----- */
+.ms-btn, .ms-qopt, .ms-choice, .ms-footer__soc a { transition-property: transform, background-color, color, border-color, filter, box-shadow; transition-duration: .16s, .25s, .25s, .25s, .25s, .25s; transition-timing-function: var(--mo-ease); }
+.ms-btn:active, .ms-qopt:active, .ms-choice:active { transform: scale(.97); }
+
+/* ----- 10. Бегущая лента (как на gmk.ru): пауза при наведении и за экраном ----- */
+.mo-ticker { overflow: hidden; padding: 28px 0; border-block: 1px solid var(--line, #e4e6dc); }
+.mo-ticker__track { display: flex; width: max-content; animation: mo-marquee 48s linear infinite; }
+.mo-ticker__set { display: flex; align-items: center; flex: none; }
+.mo-ticker__set span { padding: 0 28px; font: 500 40px/1.1 var(--head); letter-spacing: -.03em; color: var(--k-green-800, #4c6843); white-space: nowrap; }
+.mo-ticker__set i { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--k-green-400, #96b463); box-shadow: 0 0 0 5px rgba(150, 180, 99, .25); }
+.mo-ticker:hover .mo-ticker__track, .mo-ticker.mo-off .mo-ticker__track { animation-play-state: paused; }
+@keyframes mo-marquee { to { transform: translateX(-50%); } }
+@media (max-width: 600px) { .mo-ticker { padding: 18px 0; } .mo-ticker__set span { padding: 0 18px; font-size: 26px; } .mo-ticker__set i { width: 10px; height: 10px; } }
+
+/* ----- Уменьшенное движение: только плавные появления ----- */
+@media (prefers-reduced-motion: reduce) {
+  html:not(.mo-force) .mo-w > span, html:not(.mo-force) .mo-w--free > span { transform: none !important; opacity: 1 !important; transition: none !important; }
+  html.mo:not(.mo-force) .mo-curtain { clip-path: none !important; scale: 1 !important; }
+  html:not(.mo-force) .mo-ticker__track, html:not(.mo-force) .ms-quiz__box .ms-quiz__q, html:not(.mo-force) .ms-quiz__res > * { animation: none !important; }
+  html.mo:not(.mo-force) .ms-path__steps::before { transform: none !important; }
+  html:not(.mo-force) .ms-btn:active { transform: none; }
+}

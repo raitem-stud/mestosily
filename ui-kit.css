@@ -1,0 +1,226 @@
+/* ===================================================================
+   UI-КИТ «Место Силы» — источник: Референсы стилей/Слайд 1.pdf, Слайд 3.pdf
+   Цвета сняты пипеткой со слайдов. Весь сайт берёт цвета, градиенты,
+   скругления и эффекты только отсюда. Подключается последним на всех страницах.
+   Витрина кита: ui-kit.html
+   =================================================================== */
+:root, .ms-gz {
+  /* Зелёные (со слайдов) */
+  --k-green-900: #3e5b43;   /* тёмный край значка-логотипа */
+  --k-green-800: #4c6843;   /* заголовки, светлый край значка */
+  --k-green-700: #557142;   /* цена, акцентные цифры */
+  --k-green-600: #5e7942;   /* конец градиента заголовка */
+  --k-green-400: #96b463;   /* ручки выделения */
+  --k-green-100: #ecf6db;   /* заливка выделения */
+  /* Нейтральные */
+  --k-panel: #f6f7f4;       /* плашки и панели */
+  --k-text: #585858;        /* основной текст слайда */
+  --k-ink: #1f1f1f;
+  --k-dark: #1e1e1e;        /* тёмный фон блока (.ms-sec--dark) */
+  --k-white: #fff;
+  /* Градиенты */
+  --k-grad-brand: linear-gradient(135deg, #4c6843 0%, #3e5b43 100%);           /* значок, кнопки */
+  --k-grad-title: linear-gradient(90deg, #4c6843 0%, #5e7942 100%);            /* крупные цифры */
+  --k-grad-banner: linear-gradient(90deg, rgba(62, 91, 67, .95) 0%, rgba(62, 91, 67, .84) 55%, rgba(76, 104, 67, .55) 100%);
+  /* Стекло (карточка Алексея на слайде 1) */
+  --k-glass-bg: linear-gradient(135deg, rgba(255, 255, 255, .2) 0%, rgba(255, 255, 255, .06) 100%), rgba(24, 30, 18, .28);
+  --k-glass-line: rgba(255, 255, 255, .3);
+  --k-glass-blur: blur(10px) saturate(1.2);
+  /* Скругления (со слайдов) */
+  --k-r-chip: 8px;          /* плашки-пункты */
+  --k-r-img: 12px;          /* фото внутри карточки */
+  --k-r-card: 16px;         /* карточки, стекло, значок */
+  --k-r-panel: 24px;        /* большие панели и баннеры */
+  --k-r-form: 16px;         /* формы — как карточки */
+  --k-hl-photo: rgba(236, 246, 219, .3); /* выделение на фото и тёмном: Зелёный 100 с прозрачностью */
+
+  /* Привязка старых переменных сайта к киту */
+  --accent: #557142;
+  --deep: #3e5b43;
+  --ink-2: var(--k-text);
+  --panel: var(--k-panel);
+  --r-card: var(--k-r-card);
+  --r-xl: var(--k-r-panel);
+  --r-img: var(--k-r-img);
+}
+
+/* ---------- Типографика ---------- */
+.ms-gz .ms-h2, .ms-gz .ms-pain q, .ms-gz .ms-path__steps b, .ms-gz .ms-cta--photo .ms-h2 { color: var(--k-green-800); }
+
+/* ---------- Выделение (как «КАТАЛОГ БАНЬ» на слайде 1) ----------
+   Светлая заливка + две вертикальные линии с точками на концах.
+   Только для главных фраз: одно на экран. Разметка в текстах: ==фраза== */
+.ms-hl {
+  position: relative; display: inline-block; margin: 0 .06em 0 -.14em; padding: 0 .14em;
+  --hl-c: var(--k-green-100); background-color: var(--hl-c); color: var(--k-green-800); font: inherit;
+}
+.ms-hl::before, .ms-hl::after {
+  content: ""; position: absolute; top: -7px; bottom: -7px; width: 9px; pointer-events: none;
+  background:
+    radial-gradient(circle, var(--k-green-400) 3.6px, transparent 4.2px) top / 9px 9px no-repeat,
+    radial-gradient(circle, var(--k-green-400) 3.6px, transparent 4.2px) bottom / 9px 9px no-repeat,
+    linear-gradient(var(--k-green-400), var(--k-green-400)) center / 2px calc(100% - 8px) no-repeat;
+}
+.ms-hl::before { left: -5px; }
+.ms-hl::after { right: -5px; }
+/* на тёмном фоне */
+/* на фото и тёмном фоне: Зелёный 100 с прозрачностью, белый текст */
+.ms-hl--dark, .ms-hl--light, .ms-start .ms-hl, .ms-cta:not(.ms-cta--photo) .ms-hl, .ms-gz .ms-hero .ms-hl {
+  --hl-c: var(--k-hl-photo); background-color: var(--hl-c); color: #fff;
+  -webkit-backdrop-filter: var(--k-glass-blur); backdrop-filter: var(--k-glass-blur);
+}
+/* тихий вариант без ручек (как «3,0 × 3,0» на слайде 3) — для цифр */
+.ms-hl--soft::before, .ms-hl--soft::after { display: none; }
+
+/* ---------- Плашки и теги (как пункты на слайде 3) ---------- */
+.ms-gz .ms-pill, .ms-gz .ms-chip, .ms-gz .ms-card2__tag, .ms-gz .ms-case .ms-pill {
+  border-radius: var(--k-r-chip); font-weight: 600; color: var(--k-green-800);
+}
+.ms-gz .ms-chip { background: var(--k-panel); }
+.ms-gz .ms-qopt, .ms-gz .ms-opt, .ms-gz .ms-choice { border-radius: var(--k-r-card); }
+
+/* ---------- Кнопки ---------- */
+.ms-gz .ms-btn--green { background: var(--k-grad-brand); border-color: transparent; }
+.ms-gz .ms-btn--green:hover { background: var(--k-grad-brand); filter: brightness(1.08); }
+
+/* ---------- Стекло ---------- */
+.ms-glass, .ms-gz .ms-btn--ghost, .ms-gz .ms-header__cta, .ms-gz .ms-entry__tag {
+  background: var(--k-glass-bg); border: 1px solid var(--k-glass-line);
+  -webkit-backdrop-filter: var(--k-glass-blur); backdrop-filter: var(--k-glass-blur);
+}
+.ms-glass { border-radius: var(--k-r-card); color: #fff; }
+/* «Автор проекта» на первом экране — стеклянная карточка, как карточка Алексея на слайде 1 */
+.ms-home .ms-hero__video {
+  display: flex; align-items: center; gap: 16px; padding: 8px 22px 8px 8px; text-align: left;
+  border-radius: var(--k-r-card); background: var(--k-glass-bg); border: 1px solid var(--k-glass-line);
+  -webkit-backdrop-filter: var(--k-glass-blur); backdrop-filter: var(--k-glass-blur);
+}
+.ms-home .ms-hero__video-ring, .ms-home .ms-hero__video-ring img { width: 92px; height: 92px; border: 0; border-radius: var(--k-r-img); }
+.ms-home .ms-hero__video-ring { padding: 0; }
+.ms-home .ms-hero__video-ring svg { width: 34px; height: 34px; }
+.ms-home .ms-hero__video:hover .ms-hero__video-ring { transform: none; }
+.ms-home .ms-hero__video-cap { max-width: 170px; font: 700 15px/1.25 var(--head); text-align: left; }
+
+/* ---------- Тёмные баннеры: брендовый градиент вместо почти чёрного ---------- */
+.ms-home .ms-start { background: var(--k-grad-banner), url("img/p-mesto.jpg") center / cover; }
+.ms-gz .ms-cta:not(.ms-cta--photo) { background: var(--k-grad-banner), url("img/p-mesto.jpg") center / cover; }
+
+/* ---------- Значок-логотип отдельно (как на слайдах) ---------- */
+.ms-brandmark { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: var(--k-grad-brand); }
+.ms-brandmark img { width: 70%; height: auto; }
+
+/* ---------- Формы: скругление как у карточек ---------- */
+.ms-gz .ms-formcard, .ms-gz .ms-footer__form, .ms-gz .ms-promo { border-radius: var(--k-r-form); }
+
+/* ---------- Размер кнопок: по образцу «Смотреть видео» и «Ответить на 3 вопроса» ----------
+   Кнопка всегда своей ширины (текст + кружок со стрелкой), не растягивается на форму. */
+.ms-gz .ms-form .ms-btn, .ms-gz .ms-btn--block, .ms-gz .ms-res__btns .ms-btn, .ms-gz .ms-res__btns .ms-link {
+  width: auto; align-self: flex-start; justify-self: start; justify-content: flex-start; gap: 16px;
+}
+.ms-gz .ms-res__btns { grid-auto-columns: max-content; }
+@media (max-width: 600px) { .ms-gz .ms-res__btns { grid-auto-flow: row; grid-auto-columns: auto; } }
+
+/* ---------- Фото первого экрана направлений (hero-*.jpg, 21:9): герой справа, сверху запас под шапку.
+   Держим низ и правую часть кадра — при обрезке уходит небо сверху и края слева. ---------- */
+.ms-page .ms-hero__bg[src*="img/hero-"] { object-position: 72% 100%; }
+@media (max-width: 900px) { .ms-page .ms-hero__bg[src*="img/hero-"] { object-position: 78% 100%; } }
+.ms-page .ms-hero__bg[src*="img/hero-sreda"] { object-position: 100% 100%; }
+
+/* ---------- Колесо состояния («Человек»): формы по образцу статистики-дашборда ----------
+   Слева — карточки опор: название, кольцо-индикатор, значение, тонкий ползунок.
+   Справа — панель с круговой сеткой и плавной фигурой. Цвета — из кита. */
+.ms-gz .ms-radar { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: var(--s-20, 20px); align-items: start; }
+.ms-gz .ms-radar__sliders { display: grid; gap: var(--s-20, 20px); }
+.ms-gz .ms-slider {
+  grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "t ring v" "in in in";
+  align-items: center; column-gap: 20px; row-gap: 16px;
+  padding: 22px 24px 24px; border: 0; border-radius: var(--k-r-card); background: var(--k-panel);
+}
+.ms-gz .ms-slider:first-child { padding-top: 22px; }
+.ms-gz .ms-slider__t { grid-area: t; }
+.ms-gz .ms-slider__t b { font: 600 18px/1.25 var(--head); color: var(--k-ink); }
+.ms-gz .ms-slider__t em { margin-top: 4px; font-style: normal; font-size: 13px; line-height: 1.35; color: var(--k-text); }
+.ms-slider__ring { grid-area: ring; width: 56px; height: 56px; transform: rotate(-90deg); }
+.ms-slider__ring circle { fill: none; stroke: #e4e7dd; stroke-width: 4; }
+.ms-slider__ring .ms-slider__arc { stroke: var(--k-green-700); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 40; transition: stroke-dashoffset .45s var(--mo-ease, ease); }
+.ms-slider__v { grid-area: v; display: grid; justify-items: end; min-width: 44px; }
+.ms-slider__v small { font-size: 11px; font-weight: 600; letter-spacing: .02em; color: var(--k-text); }
+.ms-gz .ms-slider output { width: auto; font: 500 34px/1 var(--head); letter-spacing: -.02em; color: var(--k-green-700); }
+/* лёгкий ползунок: линия 2 px, белая ручка с тонкой обводкой */
+.ms-gz .ms-slider input {
+  grid-area: in; width: 100%; height: 18px; margin: 0; background: transparent; appearance: none; -webkit-appearance: none; cursor: pointer; outline-offset: 4px;
+}
+.ms-gz .ms-slider input::-webkit-slider-runnable-track { height: 2px; border-radius: 2px; background: linear-gradient(to right, var(--k-green-700) var(--p, 50%), #dcdfd4 var(--p, 50%)); }
+.ms-gz .ms-slider input::-moz-range-track { height: 2px; border-radius: 2px; background: #dcdfd4; }
+.ms-gz .ms-slider input::-moz-range-progress { height: 2px; border-radius: 2px; background: var(--k-green-700); }
+.ms-gz .ms-slider input::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -8px; border-radius: 50%; border: 1.5px solid var(--k-green-700); background: #fff; box-shadow: none; transition: transform .16s var(--mo-ease, ease); }
+.ms-gz .ms-slider input::-moz-range-thumb { width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid var(--k-green-700); background: #fff; box-shadow: none; }
+.ms-gz .ms-slider input:active::-webkit-slider-thumb { transform: scale(1.15); }
+.ms-gz .ms-radar__sliders .ms-note { margin: 0; }
+
+.ms-gz .ms-radar__chart { display: grid; gap: var(--s-20, 20px); }
+.ms-radar__plot { padding: 32px 24px; border-radius: var(--k-r-panel); background: var(--k-panel); }
+.ms-gz .ms-radar__chart svg { max-width: 460px; margin: 0 auto; }
+.ms-gz .ms-rg { fill: none; stroke: #dfe2d8; stroke-width: 1; }
+.ms-gz .ms-rn { font: 500 8.5px var(--body); fill: #a7ab9f; }
+.ms-gz .ms-re { fill: var(--k-green-700); }
+.ms-gz .ms-rv { fill: rgba(150, 180, 99, .22); stroke: var(--k-green-700); stroke-width: 2; stroke-linejoin: round; transition: d .45s var(--mo-ease, ease); }
+.ms-gz .ms-rl { font: 500 11px var(--body); fill: var(--k-text); }
+.ms-gz .ms-radar__res { border-radius: var(--k-r-card); }
+@media (max-width: 900px) {
+  .ms-gz .ms-radar { grid-template-columns: 1fr; }
+  .ms-radar__plot { padding: 24px 12px; }
+}
+@media (max-width: 600px) {
+  .ms-gz .ms-slider { padding: 18px 18px 20px; column-gap: 14px; }
+  .ms-gz .ms-slider:first-child { padding-top: 18px; }
+  .ms-slider__ring { width: 46px; height: 46px; }
+  .ms-gz .ms-slider output { font-size: 28px; }
+}
+
+/* ---------- Тёмный блок (.ms-sec--dark): фон --k-dark, карточки инверсией — стекло кита ---------- */
+/* на всю ширину экрана; контент остаётся в сетке --wrap */
+.ms-gz .ms-sec--dark { width: 100%; padding-block: var(--s-80); padding-inline: max(var(--gutter), (100% - var(--wrap)) / 2); background: var(--k-dark); }
+.ms-gz .ms-sec--dark .ms-label { color: rgba(255, 255, 255, .6); }
+.ms-gz .ms-sec--dark .ms-h2 { color: var(--k-white); }
+.ms-gz .ms-sec--dark .ms-hl { background: var(--k-hl-photo); }
+.ms-gz .ms-sec--dark .ms-step { border: 1px solid var(--k-glass-line); background: var(--k-glass-bg); -webkit-backdrop-filter: var(--k-glass-blur); backdrop-filter: var(--k-glass-blur); }
+.ms-gz .ms-sec--dark .ms-step__n { color: var(--k-green-400); }
+.ms-gz .ms-sec--dark .ms-step h3 { color: var(--k-white); }
+.ms-gz .ms-sec--dark .ms-step p { color: rgba(255, 255, 255, .75); }
+
+/* ---------- Фото-вырезка (.ms-photo--cut): PNG/WebP без неба, во всю ширину сетки, без обрезки ---------- */
+/* на всю ширину экрана, подложкой под блок выше: блок выше слоем сверху и немного заходит на горы */
+.ms-gz main > section.ms-sec--photo:has(.ms-photo--cut) { position: relative; z-index: 0; width: 100%; margin-top: -5%; }
+.ms-gz main > section:has(+ .ms-sec--photo .ms-photo--cut) { position: relative; z-index: 1; }
+.ms-gz .ms-photo--cut { height: auto; border-radius: 0; overflow: visible; pointer-events: none; }
+.ms-gz .ms-photo--cut img { display: block; height: auto; object-fit: contain; }
+
+/* ---------- Частые вопросы — на всю ширину сетки ---------- */
+.ms-gz .ms-faq { max-width: none; }
+
+/* ---------- Гайд: обложка-книжка целиком, квадрат ---------- */
+.ms-gz .ms-magnet__img { height: auto; max-width: 200px; aspect-ratio: 1; }
+.ms-gz .ms-magnet__img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* «Всё связано»: баннеры направлений — тот же фокус кадра, что на первом экране */
+.ms-gz .ms-tile > img[src*="img/hero-"] { object-position: 72% 50%; }
+.ms-gz .ms-tile > img[src*="img/hero-sreda"] { object-position: 85% 50%; }
+.ms-gz .ms-tile > img[src*="img/hero-mesto"] { object-position: 100% 50%; }
+
+/* ---------- Полноэкранная мысль (statement с full: true): фото на всю ширину экрана, 700 px ---------- */
+.ms-gz main > .ms-sec--statement:has(.ms-statement--full) { width: 100%; }
+.ms-gz .ms-statement--full { position: relative; display: flex; align-items: flex-end; max-width: none; height: 700px; padding: var(--s-80) max(var(--gutter), (100% - var(--wrap)) / 2); overflow: hidden; isolation: isolate; color: var(--k-white); }
+.ms-gz .ms-statement--full::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(14, 20, 11, .8) 0%, rgba(14, 20, 11, .25) 55%, rgba(14, 20, 11, .05) 100%); }
+.ms-gz .ms-statement__bg { position: absolute; left: 0; top: -20%; z-index: -2; width: 100%; height: 140%; object-fit: cover; will-change: translate; }
+.ms-gz .ms-statement--full .ms-statement__body { max-width: 760px; will-change: translate; }
+.ms-gz .ms-statement--full .ms-label, .ms-gz .ms-statement--full p { color: rgba(255, 255, 255, .85); }
+.ms-gz .ms-statement--full .ms-h2 { color: var(--k-white); }
+@media (max-width: 640px) { .ms-gz .ms-statement--full { height: 560px; padding-block: var(--s-40); } }
+
+/* ---------- Заглушка «Страница ещё не готова» (soon: true) ---------- */
+.ms-gz .ms-soon { display: grid; place-items: center; min-height: 70vh; padding: 140px 0 var(--s-80); text-align: center; background: var(--k-grad-brand); color: var(--k-white); }
+.ms-gz .ms-soon .ms-label { color: rgba(255, 255, 255, .7); }
+.ms-gz .ms-soon .ms-h2 { color: var(--k-white); }
+.ms-gz .ms-soon__box { display: grid; justify-items: center; gap: var(--s-20); }
+.ms-gz .ms-soon__box .ms-label, .ms-gz .ms-soon__box .ms-h2, .ms-gz .ms-soon__box p { margin: 0; }
+.ms-gz .ms-soon__box p:not(.ms-label) { max-width: 420px; color: rgba(255, 255, 255, .85); }

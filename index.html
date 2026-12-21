@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Место Силы — создай своё место силы</title>
+  <meta name="description" content="Внутри себя. В своём деле. В пространстве, где живёшь. Среди людей, с которыми разделяешь жизнь.">
+  <link rel="icon" type="image/png" href="img/icon-128.png">
+  <link rel="apple-touch-icon" href="img/icon-256.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <!-- шрифты подключает app.js по настройкам из content.js (design) -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <!-- новый вид главной (формы как у «Инхауса», анимации как у GMK); другие страницы его не подключают -->
+  <link rel="stylesheet" href="gz.css">
+  <link rel="stylesheet" href="ui-kit.css">
+  <link rel="stylesheet" href="motion.css">
+</head>
+<body class="ms-home ms-gz">
+  <header class="ms-header" id="top"></header>
+
+  <main>
+    <section class="ms-hero" id="hero"></section>
+    <section class="ms-pains ms-wrap" id="pains"></section>
+    <section class="ms-parts ms-wrap" id="about"></section>
+    <section class="ms-cards ms-wrap" id="directions"></section>
+    <section class="ms-path ms-wrap" id="path"></section>
+    <section class="ms-founder" id="founder"></section>
+    <section class="ms-entries ms-wrap" id="entries"></section>
+    <section class="ms-video ms-wrap" id="video"></section>
+    <section class="ms-blog ms-wrap" id="blog"></section>
+    <section class="ms-guides ms-wrap" id="guides"></section>
+    <section class="ms-start ms-wrap" id="start"></section>
+  </main>
+
+  <footer class="ms-footer" id="kontakty"></footer>
+
+  <div class="ms-modal" id="modal" hidden>
+    <div class="ms-modal__backdrop" data-close></div>
+    <div class="ms-modal__box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="ms-modal__x" type="button" aria-label="Закрыть" data-close>×</button>
+      <div class="ms-modal__body"></div>
+    </div>
+  </div>
+
+  <script src="content.js"></script>
+  <script src="common.js"></script>
+  <script src="app.js"></script>
+  <script src="home.js"></script>
+  <script src="https://unpkg.com/lenis@1.3.32/dist/lenis.min.js"></script>
+  <script src="motion.js"></script>
+</body>
+</html>
