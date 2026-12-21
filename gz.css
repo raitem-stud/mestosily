@@ -98,6 +98,8 @@
 
 /* Четыре составляющие */
 .ms-home .ms-parts__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 20px; justify-content: stretch; }
+@media (max-width: 1100px) { .ms-home .ms-parts__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 340px); } }
+@media (max-width: 900px) { .ms-home .ms-parts__grid { grid-template-columns: minmax(0, 1fr); } } /* планшет и телефон: круг сверху, описание под ним */
 .ms-home .ms-ring-card { border-radius: var(--r-card); background: var(--panel); box-shadow: none; }
 .ms-home .ms-ring__core { background: #fff; }
 .ms-home .ms-panel__text { font-size: 15px; line-height: 1.45; }

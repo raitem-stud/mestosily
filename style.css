@@ -453,7 +453,7 @@ a.ms-xcard:hover { transform: translateY(-5px); background: var(--green-soft); }
 @media (max-width: 900px) {
   .ms-dd__btn { width: 100%; padding: 12px 14px; font-size: 16px; pointer-events: none; }
   .ms-dd__chev { display: none; }
-  .ms-dd__menu { position: static; min-width: 0; padding: 0 0 6px 10px; box-shadow: none; opacity: 1; visibility: visible; transform: none; }
+  .ms-dd__menu { position: static; min-width: 0; padding: 0 0 6px 10px; box-shadow: none; opacity: 1; visibility: inherit; transform: none; }
   .ms-nav .ms-dd__menu a { padding: 8px 14px; }
   .ms-dd__menu a b { font-size: 15px; }
   .ms-phero__inner { padding: 150px 0 36px; gap: 32px; }
