@@ -224,3 +224,58 @@
 .ms-gz .ms-soon__box { display: grid; justify-items: center; gap: var(--s-20); }
 .ms-gz .ms-soon__box .ms-label, .ms-gz .ms-soon__box .ms-h2, .ms-gz .ms-soon__box p { margin: 0; }
 .ms-gz .ms-soon__box p:not(.ms-label) { max-width: 420px; color: rgba(255, 255, 255, .85); }
+
+/* ---------- Телефон и планшет: первые экраны ----------
+   Содержимое прижато к низу, отступы по шкале: 20 между частями, 10 и 5 у текста. */
+@media (max-width: 900px) {
+  .ms-home .ms-hero__inner, .ms-gz .ms-phero__inner { gap: var(--s-20); }
+  .ms-home .ms-hero__inner { grid-template-rows: 1fr auto auto; padding-bottom: 28px; }
+  .ms-home .ms-hero__kicker, .ms-gz .ms-phero__kicker { margin-bottom: var(--s-5); }
+  .ms-home .ms-hero__title, .ms-gz .ms-phero__title { margin-bottom: var(--s-10); }
+  .ms-home .ms-hero__text, .ms-gz .ms-phero__text { margin-bottom: var(--s-20); }
+  .ms-home .ms-hero__video { margin-bottom: 0; }
+  .ms-gz .ms-hero__btns { gap: var(--s-10); }
+  .ms-gz .ms-hero__dirs { gap: var(--s-10) 0; }
+
+  /* Выделение ложится только на слова: каждая строка подсвечена по своей длине */
+  .ms-gz .ms-hl { margin: 0; padding: 0; background: none !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .ms-gz .ms-hl::before, .ms-gz .ms-hl::after { display: none; }
+  .ms-hl__t {
+    padding: 0 .14em; margin-left: -.14em;
+    background: linear-gradient(var(--hl-c), var(--hl-c)) 0 50% / 100% 1.08em no-repeat;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  }
+  /* линии с точками: одна у начала фразы, вторая у конца, как края выделения */
+  .ms-hl__t::before, .ms-hl__t::after {
+    content: ""; position: absolute; width: 9px; height: calc(1.08em + 14px); margin-top: -7px; pointer-events: none;
+    background:
+      radial-gradient(circle, var(--k-green-400) 3.6px, transparent 4.2px) top / 9px 9px no-repeat,
+      radial-gradient(circle, var(--k-green-400) 3.6px, transparent 4.2px) bottom / 9px 9px no-repeat,
+      linear-gradient(var(--k-green-400), var(--k-green-400)) center / 2px calc(100% - 8px) no-repeat;
+  }
+  .ms-hl__t::before { margin-left: calc(-.14em - 5px); }
+  .ms-hl__t::after { margin-left: calc(.14em - 4px); }
+  html.mo .ms-hl__t::before, html.mo .ms-hl__t::after { opacity: 0; transition: opacity .3s ease .8s; }
+  html.mo .ms-hl.mo-on .ms-hl__t::before, html.mo .ms-hl.mo-on .ms-hl__t::after { opacity: 1; }
+  html.mo .ms-hl__t { background-size: 0% 1.08em; transition: background-size .7s var(--mo-ease-io) .25s; }
+  html.mo .ms-hl.mo-on .ms-hl__t { background-size: 100% 1.08em; }
+}
+@media (max-width: 600px) {
+  /* Кнопки первого экрана: одной ширины, чуть шире и выше прежних */
+  .ms-gz .ms-hero__btns { display: grid; grid-template-columns: minmax(0, 1fr); width: max-content; max-width: 100%; align-items: stretch; }
+  .ms-gz .ms-hero__btns .ms-btn { width: 100%; min-height: 52px; padding-left: 28px; gap: 28px; justify-content: space-between; }
+
+  /* Карточки направлений на главной: поля вдвое меньше */
+  .ms-home .ms-card { padding: var(--s-20); }
+  .ms-home .ms-card__top > div, .ms-home .ms-card__text, .ms-home .ms-chips { padding: 0; }
+  .ms-home .ms-card .ms-chips { margin-bottom: 0; }
+  .ms-home .ms-card__text { margin-bottom: var(--s-10); }
+  .ms-home .ms-card__top .ms-btn { margin: var(--s-20) 0 0; }
+}
+/* Самые узкие телефоны: колонки не шире экрана, длинная надпись на кнопке переносится */
+@media (max-width: 380px) {
+  .ms-gz .ms-hero__inner { grid-template-columns: minmax(0, 1fr); }
+  .ms-gz .ms-hero__main, .ms-gz .ms-radar > *, .ms-gz main > section > * > * { min-width: 0; }
+  .ms-gz .ms-btn { white-space: normal; text-align: left; }
+  .ms-gz .ms-hero__btns .ms-btn { padding-left: 20px; gap: 12px; }
+}

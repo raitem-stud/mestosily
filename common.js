@@ -57,7 +57,7 @@
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const esc = (s = "") => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   // ==фраза== в тексте → выделение из UI-кита (ui-kit.css → .ms-hl)
-  const mark = v => esc(v).replace(/==(.+?)==/g, '<span class="ms-hl">$1</span>');
+  const mark = v => esc(v).replace(/==(.+?)==/g, '<span class="ms-hl"><span class="ms-hl__t">$1</span></span>');
   const plain = v => String(v == null ? "" : v).replace(/==/g, "");
   const txt = s => esc(s).replace(/\n/g, "<br>");
 
