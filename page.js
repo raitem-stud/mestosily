@@ -142,7 +142,7 @@
         <h3>${esc(i.title)}</h3><p>${txt(i.text)}</p>
         ${i.button ? btn(i.button, "ms-btn ms-btn--outline ms-btn--sm", P.name + " — " + i.title) : i.more ? `<span class="ms-card2__more">${esc(i.more)}</span>` : ""}</article>`).join("")}
       ${b.promo ? `<aside class="ms-promo ms-reveal"><h3>${esc(b.promo.title)}</h3><p>${txt(b.promo.text)}</p>
-        ${formHTML({ button: b.promo.button, source: P.name + " — " + b.promo.title })}</aside>` : ""}</div>${note(b)}`,
+        ${btn({ label: b.promo.button, href: b.promo.href }, "ms-btn ms-btn--green ms-btn--block", P.name + " — " + b.promo.title)}</aside>` : ""}</div>${note(b)}`,
 
     // Ряд из нескольких фото.
     gallery: b => `${head(b)}<div class="ms-gallery">${b.images.map(i => `<figure class="ms-reveal"><img src="${esc(i)}" alt="" loading="lazy"></figure>`).join("")}</div>`,
@@ -198,7 +198,7 @@
   const resultHTML = (o, b) => `
     ${o.tag ? `<span class="ms-pill">${esc(o.tag)}</span>` : ""}<h3>${esc(o.title)}</h3><p>${txt(o.text)}</p>
     ${(o.first || o.meta) ? `<dl class="ms-res__dl">${o.first ? `<div><dt>С чего начать</dt><dd>${esc(o.first)}</dd></div>` : ""}${o.meta ? `<div><dt>Формат</dt><dd>${esc(o.meta)}</dd></div>` : ""}</dl>` : ""}
-    <div class="ms-res__btns">${btn({ label: o.cta || "Обсудить" }, "ms-btn ms-btn--green", P.name + " — " + (b.title || "") + ": " + (o.label || o.title))}
+    <div class="ms-res__btns">${btn({ label: o.cta || "Обсудить", href: o.link }, "ms-btn ms-btn--green", P.name + " — " + (b.title || "") + ": " + (o.label || o.title))}
     ${o.href ? `<a class="ms-link" href="${esc(o.href)}">${esc(o.more || "Подробнее")}</a>` : ""}</div>`;
 
   // Общая «вкладочная» логика: кнопки с data-n показывают нужный результат.
@@ -236,6 +236,7 @@
         res.innerHTML = `<span class="ms-pill">твой вход</span><h3>Твой вход — ${esc(d.label)}</h3>
           <p>Начни с: <b>${esc(o[1].step)}</b>.</p>${o[2].extra ? `<p>${txt(o[2].extra)}</p>` : ""}
           <a class="ms-link" href="${esc(d.href)}">Страница направления «${esc(d.label)}»</a>
+          ${btn({ label: "Перейти в Telegram", href: "https://t.me/mestosilycom" }, "ms-btn ms-btn--green")}
           ${formHTML({ title: b.formTitle, button: b.button, source: "С чего начать — квиз: " + d.label + " (" + picked + ")", withName: true })}`;
       };
       $$(".ms-qopt", s).forEach(x => x.addEventListener("click", () => {

@@ -146,7 +146,7 @@
           ${btn(g.button, "ms-link", "Гайд: " + g.title)}</div>
         </div>`).join("")}</div>
     </div>
-    <div class="ms-formcard ms-reveal">${formHTML({ title: G.form.title, text: G.form.text, button: G.form.button })}</div>`;
+    <div class="ms-formcard ms-formcard--link ms-reveal"><p class="ms-form__title">${esc(G.promo.title)}</p><p class="ms-form__text">${txt(G.promo.text)}</p>${btn({ label: G.promo.button, href: G.promo.href }, "ms-btn ms-btn--green ms-btn--block")}</div>`;
 
   /* ---------- С чего начинается ---------- */
   const T = S.start;
@@ -164,7 +164,7 @@
     $$(".ms-choice").forEach(c => { c.classList.toggle("is-active", c === ch); c.setAttribute("aria-checked", c === ch); });
     const hint = $(".ms-choices__hint");
     const d = S.directions[i];
-    if (hint && d) hint.innerHTML = `Твой вход — <b>${esc(d.name)}</b>. <a href="${esc(d.card.button.href || "#directions")}">Перейти на страницу</a>`;
+    if (hint && d) hint.innerHTML = `Твой вход — <b>${esc(d.name)}</b>. <a href="${esc(d.card.button.href || "#directions")}">Перейти на страницу</a> или <a href="https://t.me/mestosilycom" target="_blank" rel="noopener">в Telegram</a>`;
   }));
 
   /* ---------- С чем приходят ---------- */

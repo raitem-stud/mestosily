@@ -275,9 +275,13 @@
         if (!r.ok) throw new Error(r.status);
       } else {
         console.info("Заявка (адрес отправки не задан в content.js → forms.endpoint):", data);
+        // Приёма заявок ещё нет: не обещаем ответ, а даём рабочий способ связаться.
+        msg.innerHTML = `Заявки с сайта пока не принимаются. Напишите нам в <a href="https://t.me/mestosily_com" target="_blank" rel="noopener">Telegram</a> или позвоните: <a href="${CONTACTS.phoneHref}">${CONTACTS.phone}</a>`;
+        msg.classList.add("is-err");
+        return;
       }
       form.reset();
-      msg.textContent = FM.success; msg.classList.add("is-ok");
+      msg.innerHTML = `${esc(FM.success)} А пока загляните в <a href="${CONTACTS.telegram}" target="_blank" rel="noopener">наш Telegram</a>.`; msg.classList.add("is-ok");
     } catch (err) {
       msg.textContent = FM.error; msg.classList.add("is-err");
     } finally { submit.disabled = false; }

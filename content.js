@@ -38,15 +38,15 @@ window.SITE = {
     { label: "Блог", href: "blog.html" },
     { label: "Контакты", href: "kontakty.html" }
   ],
-  headerButton: { label: "Telegram", href: "https://t.me/mestosilycom" },
+  headerButton: { label: "В Telegram", href: "https://t.me/mestosilycom" },
 
   hero: {
     image: "img/hero.jpg",
     kicker: "создай своё",
     title: "Место силы",
     text: "Внутри себя. В своём деле. В пространстве, где живёшь. Среди людей, с которыми разделяешь жизнь.",
-    primary: { label: "Узнать что такое Место Силы", href: "" },
-    secondary: { label: "Найти своё направление", href: "" },
+    primary: { label: "Перейти в Telegram", href: "https://t.me/mestosilycom" },
+    secondary: { label: "Найти своё направление", href: "start.html" },
     video: {
       url: "https://www.youtube.com/watch?v=zC0ca7Mqmyo&t=528s",
       cover: "img/hero-video.jpg",
@@ -103,16 +103,16 @@ window.SITE = {
       icon: "img/i-okr.png",
       image: "img/p-sreda.jpg",
       forWhom: "те, кто устал от случайных людей и хочет круг, в котором можно расти.",
-      text: "Люди, с которыми не нужно держать лицо. Чат по четырём направлениям, живые встречи в городах, стратегические сессии, закрытый клуб. Не нетворкинг ради нетворкинга, а круг по интересам.",
+      text: "Люди, с которыми не нужно держать лицо. Приехали отдохнуть, познакомились, продолжаете общаться в Telegram и встречаетесь вживую. Не нетворкинг ради нетворкинга, а круг по интересам.",
       card: {
         title: "Люди и связи",
-        text: "Для тех, у кого круг общения остался с прошлой жизни. Вход бесплатный: заявка, разговор, одна ветка чата, первая встреча.",
+        text: "Для тех, у кого круг общения остался с прошлой жизни. Вход бесплатный: канал в Telegram, общение, живая встреча.",
         button: { label: "Перейти", href: "sreda.html" },
         chips: [
-          { label: "Чат направления", href: "sreda.html#kak" },
-          { label: "Встречи в городах", href: "sreda.html#kak" },
-          { label: "Стратегические сессии", href: "sreda.html#kak" },
-          { label: "Закрытый клуб", href: "sreda.html#uchastie" }
+          { label: "Telegram", href: "sreda.html#kak" },
+          { label: "Как вступить", href: "sreda.html#vstupit" },
+          { label: "Встречи вживую", href: "sreda.html#kak" },
+          { label: "Правила", href: "sreda.html#pravila" }
         ]
       }
     },
@@ -217,14 +217,14 @@ window.SITE = {
   guides: {
     label: "бесплатные гайды",
     title: "Сначала польза, потом предложение",
-    text: "Короткие практические материалы по каждому направлению. Берите бесплатно, применяйте сразу: часть шагов не требует ни денег, ни ремонта.",
+    text: "Короткие практические материалы по каждому направлению. Бесплатно, в нашем Telegram-канале. Один гайд уже там, остальные готовим.",
     items: [
-      { title: "7 дней на восстановление", text: "Человек: сон, движение, еда, нагрузка", image: "img/guide.jpg", button: { label: "Забрать гайд", href: "" } },
-      { title: "Куда уходят заявки", text: "Дело: 9 мест, где теряются обращения", image: "img/guide.jpg", button: { label: "Забрать гайд", href: "" } },
-      { title: "Правила клуба и как вступить", text: "Среда: что можно, что нельзя, как зайти", image: "img/guide.jpg", button: { label: "Забрать гайд", href: "" } },
-      { title: "Что не так с пространством", text: "Место: чек-лист из 18 пунктов, половина без ремонта", image: "img/guide.jpg", button: { label: "Забрать гайд", href: "" } }
+      { title: "База отдыха или глэмпинг: 12 шагов", text: "Гайд с чек-листами, уже в канале", image: "img/guide.jpg", button: { label: "Забрать гайд", href: "https://t.me/mestosilycom/68" } },
+      { title: "7 дней на восстановление", text: "Человек: сон, движение, еда, нагрузка", image: "img/guide.jpg", button: { label: "Скоро в канале", href: "https://t.me/mestosilycom" } },
+      { title: "Куда уходят заявки", text: "Дело: 9 мест, где теряются обращения", image: "img/guide.jpg", button: { label: "Скоро в канале", href: "https://t.me/mestosilycom" } },
+      { title: "Что не так с пространством", text: "Место: чек-лист из 18 пунктов, половина без ремонта", image: "img/guide.jpg", button: { label: "Скоро в канале", href: "https://t.me/mestosilycom" } }
     ],
-    form: { title: "Получить полезные материалы", text: "Оставьте номер: пришлём гайд и подскажем, с какого начать. Без спама.", button: "Получить материалы" }
+    promo: { title: "Место силы в Telegram", text: "Гайды, разборы объектов и люди, с которыми есть о чём поговорить.", href: "https://t.me/mestosilycom", button: "Перейти в Telegram" }
   },
 
   start: {
