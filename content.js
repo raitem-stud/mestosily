@@ -48,8 +48,8 @@ window.SITE = {
     primary: { label: "Перейти в Telegram", href: "https://t.me/mestosilycom" },
     secondary: { label: "Найти своё направление", href: "start.html" },
     video: {
-      url: "https://www.youtube.com/watch?v=zC0ca7Mqmyo&t=528s",
-      cover: "img/hero-video.jpg",
+      url: "https://youtu.be/mISTnwHqSAw",
+      cover: "img/video-face.jpg",
       caption: "Автор проекта Алексей\n«Место Силы»"
     }
   },
@@ -198,8 +198,8 @@ window.SITE = {
 
   video: {
     label: "Видео о Месте силы",
-    url: "https://www.youtube.com/watch?v=zC0ca7Mqmyo&t=528s",
-    cover: "img/video-cover.jpg" // Кавказ, Домбай. Фото: Vyacheslav Argenberg, CC BY 4.0 (Wikimedia Commons). Пусто — возьмётся обложка ролика
+    url: "https://youtu.be/mISTnwHqSAw",
+    cover: "img/video-intro.jpg" // кадр из самого ролика: знак «Место Силы». Пусто — возьмётся обложка ролика
   },
 
   blog: {

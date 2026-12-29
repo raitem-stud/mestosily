@@ -140,6 +140,7 @@
 .ms-home .ms-video__label { margin: 0 0 12px; font-size: 14px; }
 .ms-home .ms-video__poster { aspect-ratio: 21 / 9; border-radius: var(--r-xl); }
 .ms-home .ms-play { background: var(--green-2); color: #fff; box-shadow: 0 0 0 10px rgba(255, 255, 255, .35); }
+.ms-home .ms-video__poster .ms-play { left: auto; top: auto; right: 40px; bottom: 40px; margin: 0; }
 
 /* Блог: светлая панель */
 .ms-home .ms-blog { padding: 44px; border-radius: var(--r-xl); background: var(--panel); }
@@ -258,6 +259,7 @@
   .ms-home .ms-blog, .ms-home .ms-start, .ms-gz .ms-cta, .ms-gz .ms-statement--photo { padding: 24px; border-radius: 22px; }
   .ms-home .ms-founder__inner { padding: 0 20px; }
   .ms-home .ms-video__poster { aspect-ratio: 16 / 10; border-radius: 22px; }
+  .ms-home .ms-video__poster .ms-play { right: 20px; bottom: 20px; }
   .ms-gz .ms-phero__inner { padding: 120px 0 28px; gap: 28px; }
   .ms-gz .ms-phero__title { font-size: 44px; }
   .ms-gz .ms-statement--photo { min-height: 420px; }
