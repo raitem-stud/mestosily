@@ -199,7 +199,7 @@ window.SITE = {
   video: {
     label: "Видео о Месте силы",
     url: "https://youtu.be/mISTnwHqSAw",
-    cover: "img/video-intro.jpg" // кадр из самого ролика: знак «Место Силы». Пусто — возьмётся обложка ролика
+    cover: "img/video-frame.jpg" // кадр из самого ролика: 10-я секунда, круги «икигай». Пусто — возьмётся обложка ролика
   },
 
   blog: {
