@@ -49,7 +49,7 @@ window.SITE = {
     secondary: { label: "Найти своё направление", href: "start.html" },
     video: {
       url: "https://youtu.be/mISTnwHqSAw",
-      cover: "img/video-face.jpg",
+      cover: "img/video-face-16.jpg",
       caption: "Автор проекта Алексей\n«Место Силы»"
     }
   },
